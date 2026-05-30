@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Football Kit Bargains</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --primary: #0b7a3b;
+      --primary-dark: #075428;
+      --accent: #ffd447;
+      --bg: #0b0b0f;
+      --card-bg: #14141b;
+      --text: #f5f5f5;
+      --muted: #b3b3b3;
+      --danger: #e63946;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #1b2838 0, #050608 55%, #000 100%);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(16px);
+      background: linear-gradient(to right, rgba(5, 5, 10, 0.9), rgba(5, 5, 10, 0.7));
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .nav {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      font-size: 0.95rem;
+    }
+
+    .logo-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #ffffff, #0b7a3b);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      color: #fff;
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.12);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.25rem;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a {
+      position: relative;
+      padding-bottom: 0.15rem;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background: var(--accent);
+      transition: width 0.2s ease-out;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: linear-gradient(135deg, rgba(11, 122, 59, 0.9), rgba(7, 84, 40, 0.9));
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+    }
+
+    .nav-cta span {
+      font-size: 1rem;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 3rem;
+    }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2.5fr);
+      gap: 2rem;
+      align-items: center;
+      padding: 2.5rem 0 2rem;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(5, 5, 10, 0.7);
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-bottom: 0.9rem;
+    }
+
+    .hero-badge span {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: rgba(11, 122, 59, 0.9);
+      color: #fff;
+      font-size: 0.7rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 3vw + 1rem, 3rem);
+      line-height: 1.1;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero h1 span {
+      color: var(--accent);
+    }
+
+    .hero-subtitle {
+      color: var(--muted);
+      font-size: 0.95rem;
+      max-width: 30rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      margin-bottom: 1.2rem;
+    }
+
+    .btn-primary {
+      padding: 0.7rem 1.4rem;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+    }
+
+    .btn-outline {
+      padding: 0.65rem 1.2rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: transparent;
+      color: var(--text);
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .hero-meta strong {
+      color: #fff;
+      font-size: 0.9rem;
+    }
+
+    .hero-card {
+      position: relative;
+      border-radius: 1.5rem;
+      padding: 1.4rem;
+      background: radial-gradient(circle at top left, rgba(255, 212, 71, 0.12), transparent 55%),
+                  radial-gradient(circle at bottom right, rgba(11, 122, 59, 0.25), transparent 60%),
+                  #05060a;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.75);
+      overflow: hidden;
+    }
+
+    .hero-card-tag {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+    }
+
+    .pitch {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+
+    .hero-kit-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+
+    .hero-kit {
+      border-radius: 0.9rem;
+      padding: 0.6rem;
+      background: rgba(10, 10, 16, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      text-align: center;
+      font-size: 0.75rem;
+    }
+
+    .hero-kit-thumb {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      border-radius: 0.7rem;
+      background: linear-gradient(135deg, #0b7a3b, #ffd447);
+      margin-bottom: 0.4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-kit-thumb::after {
+      content: "";
+      position: absolute;
+      inset: 15%;
+      border-radius: 999px;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      transform: rotate(-12deg);
+    }
+
+    .hero-kit-name {
+      font-weight: 600;
+      margin-bottom: 0.1rem;
+    }
+
+    .hero-kit-price {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .hero-stats {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .hero-stats strong {
+      color: #fff;
+    }
+
+    .hero-stats-pill {
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    /* Section titles */
+    .section {
+      margin-top: 2.5rem;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-size: 1.2rem;
+    }
+
+    .section-subtitle {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* Product grid */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .product-card {
+      border-radius: 1rem;
+      background: rgba(10, 10, 16, 0.95);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.6);
+    }
+
+    .product-image {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 0.8rem;
+      background: linear-gradient(135deg, #0b7a3b, #ffd447);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .product-image::before {
+      content: "";
+      position: absolute;
+      inset: 12%;
+      border-radius: 1.5rem;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      transform: rotate(-10deg);
+    }
+
+    .product-tag {
+      position: absolute;
+      top: 0.6rem;
+      left: 0.6rem;
+      padding: 0.2rem 0.5rem;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.7);
+      color: var(--accent);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .product-body {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      margin-top: 0.3rem;
+    }
+
+    .product-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .product-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .product-price {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .product-old-price {
+      text-decoration: line-through;
+      color: var(--danger);
+      font-size: 0.8rem;
+      margin-left: 0.25rem;
+    }
+
+    .product-size {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .product-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 0.4rem;
+      gap: 0.5rem;
+    }
+
+    .btn-small {
+      padding: 0.45rem 0.8rem;
+      border-radius: 999px;
+      border: none;
+      background: rgba(11, 122, 59, 0.95);
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-ghost {
+      padding: 0.4rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+
+    /* How it works */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-top: 0.5rem;
+    }
+
+    .step-card {
+      border-radius: 0.9rem;
+      padding: 0.9rem;
+      background: rgba(10, 10, 16, 0.95);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .step-label {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: rgba(11, 122, 59, 0.9);
+      color: #fff;
+      font-size: 0.8rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .step-title {
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 0.2rem;
+    }
+
+    /* Contact */
+    .contact-card {
+      margin-top: 1rem;
+      border-radius: 1rem;
+      padding: 1rem;
+      background: rgba(10, 10, 16, 0.95);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      gap: 1rem;
+      font-size: 0.9rem;
+    }
+
+    .contact-card strong {
+      color: #fff;
+    }
+
+    .contact-pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
+
+    .contact-pill {
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      align-items: flex-start;
+    }
+
+    .contact-actions a,
+    .contact-actions button {
+      font-size: 0.85rem;
+    }
+
+    footer {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 2rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    footer a {
+      color: var(--muted);
+      text-decoration: underline;
+      text-decoration-style: dotted;
+    }
+
+    /* Simple modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+    }
+
+    .modal {
+      width: min(420px, 90vw);
+      background: #05060a;
+      border-radius: 1rem;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 1rem;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.8);
+      font-size: 0.9rem;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.5rem;
+    }
+
+    .modal-header h3 {
+      font-size: 1rem;
+    }
+
+    .modal-close {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .modal form {
+      display: grid;
+      gap: 0.6rem;
+      margin-top: 0.4rem;
+    }
+
+    .modal label {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .modal input,
+    .modal textarea {
+      width: 100%;
+      padding: 0.45rem 0.55rem;
+      border-radius: 0.5rem;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(5, 5, 10, 0.9);
+      color: #fff;
+      font-size: 0.85rem;
+      resize: vertical;
+    }
+
+    .modal small {
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+
+    .modal button[type="submit"] {
+      margin-top: 0.3rem;
+      width: 100%;
+    }
+
+    /* Responsive */
+    @media (max-width: 800px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .hero-card {
+        order: -1;
+      }
+      .contact-card {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <div class="logo">
+        <div class="logo-icon">FK</div>
+        <div>
+          Football Kit<br />Bargains
+        </div>
+      </div>
+      <nav class="nav-links">
+        <a href="#kits">Kits</a>
+        <a href="#how">How it works</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="nav-cta" onclick="openModal('I want to buy a kit')">
+        Get a kit <span>⚽</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div>
+        <div class="hero-badge">
+          <span>⚽</span> Authentic & replica kits at bargain prices
+        </div>
+        <h1>
+          Grab your next <span>football kit</span><br />
+          without breaking the bank.
+        </h1>
+        <p class="hero-subtitle">
+          Football Kit Bargains brings you home, away, and retro shirts at
+          prices that actually feel like a win. Limited stock, fast replies,
+          and deals you’d tell your mates about.
+        </p>
+        <div class="hero-cta-row">
+          <button class="btn-primary" onclick="openModal('I want to buy a kit')">
+            Browse & order via message
+          </button>
+          <button class="btn-outline" onclick="document.getElementById('kits').scrollIntoView({behavior:'smooth'})">
+            View today’s best deals
+          </button>
+        </div>
+        <div class="hero-meta">
+          <div>
+            <strong>24h response</strong><br />
+            Message to reserve your size.
+          </div>
+          <div>
+            <strong>UK based</strong><br />
+            Ships from the UK.
+          </div>
+          <div>
+            <strong>Secure payment</strong><br />
+            Bank transfer or PayPal.
+          </div>
+        </div>
+      </div>
+
+      <aside class="hero-card">
+        <div class="hero-card-tag">Today’s picks</div>
+        <p class="pitch">
+          A quick look at some of the kits you can grab right now. Swap these
+          for your real stock when you’re ready.
+        </p>
+        <div class="hero-kit-grid">
+          <div class="hero-kit">
+            <div class="hero-kit-thumb"></div>
+            <div class="hero-kit-name">Red Home 24/25</div>
+            <div class="hero-kit-price">£29.99</div>
+          </div>
+          <div class="hero-kit">
+            <div class="hero-kit-thumb"></div>
+            <div class="hero-kit-name">Blue Away 23/24</div>
+            <div class="hero-kit-price">£24.99</div>
+          </div>
+          <div class="hero-kit">
+            <div class="hero-kit-thumb"></div>
+            <div class="hero-kit-name">Retro Classic 90s</div>
+            <div class="hero-kit-price">£34.99</div>
+          </div>
+        </div>
+        <div class="hero-stats">
+          <div>
+            <strong>New drops weekly</strong><br />
+            Follow & message to not miss out.
+          </div>
+          <div class="hero-stats-pill">
+            Sizes S–XL • Limited stock
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Kits -->
+    <section id="kits" class="section">
+      <div class="section-header">
+        <h2 class="section-title">Featured kits</h2>
+        <p class="section-subtitle">
+          Swap these placeholders for your real kits, prices, and sizes.
+        </p>
+      </div>
+
+      <div class="product-grid">
+        <!-- Product 1 -->
+        <article class="product-card">
+          <div class="product-image">
+            <div class="product-tag">New</div>
+          </div>
+          <div class="product-body">
+            <div class="product-title">Red Home Shirt 24/25</div>
+            <div class="product-meta">
+              <div>
+                <span class="product-price">£29.99</span>
+                <span class="product-old-price">£49.99</span>
+              </div>
+              <div class="product-size">Sizes: S, M, L, XL</div>
+            </div>
+            <div class="product-footer">
+              <button class="btn-small" onclick="openModal('Red Home Shirt 24/25')">
+                Reserve this kit
+              </button>
+              <button class="btn-ghost">
+                ID: #FKB-001
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Product 2 -->
+        <article class="product-card">
+          <div class="product-image">
+            <div class="product-tag">Bestseller</div>
+          </div>
+          <div class="product-body">
+            <div class="product-title">Blue Away Shirt 23/24</div>
+            <div class="product-meta">
+              <div>
+                <span class="product-price">£24.99</span>
+                <span class="product-old-price">£44.99</span>
+              </div>
+              <div class="product-size">Sizes: S, M, L</div>
+            </div>
+            <div class="product-footer">
+              <button class="btn-small" onclick="openModal('Blue Away Shirt 23/24')">
+                Reserve this kit
+              </button>
+              <button class="btn-ghost">
+                ID: #FKB-002
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Product 3 -->
+        <article class="product-card">
+          <div class="product-image">
+            <div class="product-tag">Retro</div>
+          </div>
+          <div class="product-body">
+            <div class="product-title">Retro 90s Throwback</div>
+            <div class="product-meta">
+              <div>
+                <span class="product-price">£34.99</span>
+                <span class="product-old-price">£59.99</span>
+              </div>
+              <div class="product-size">Sizes: M, L, XL</div>
+            </div>
+            <div class="product-footer">
+              <button class="btn-small" onclick="openModal('Retro 90s Throwback')">
+                Reserve this kit
+              </button>
+              <button class="btn-ghost">
+                ID: #FKB-003
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Product 4 -->
+        <article class="product-card">
+          <div class="product-image">
+            <div class="product-tag">Last few</div>
+          </div>
+          <div class="product-body">
+            <div class="product-title">Green Third Shirt 23/24</div>
+            <div class="product-meta">
+              <div>
+                <span class="product-price">£21.99</span>
+                <span class="product-old-price">£39.99</span>
+              </div>
+              <div class="product-size">Sizes: S, M</div>
+            </div>
+            <div class="product-footer">
+              <button class="btn-small" onclick="openModal('Green Third Shirt 23/24')">
+                Reserve this kit
+              </button>
+              <button class="btn-ghost">
+                ID: #FKB-004
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section id="how" class="section">
+      <div class="section-header">
+        <h2 class="section-title">How Football Kit Bargains works</h2>
+        <p class="section-subtitle">
+          Simple, fast, and built around messaging so you never miss a deal.
+        </p>
+      </div>
+
+      <div class="steps">
+        <div class="step-card">
+          <div class="step-label">1</div>
+          <div class="step-title">Pick your kit</div>
+          <p>
+            Scroll through the featured kits above and note the kit name or ID.
+            You can also message to ask for teams, seasons, or colours you
+            don’t see listed yet.
+          </p>
+        </div>
+        <div class="step-card">
+          <div class="step-label">2</div>
+          <div class="step-title">Message to reserve</div>
+          <p>
+            Use the contact section to send your kit choice, size, and delivery
+            address. I’ll confirm stock, final price, and shipping with you
+            directly.
+          </p>
+        </div>
+        <div class="step-card">
+          <div class="step-label">3</div>
+          <div class="step-title">Pay & receive</div>
+          <p>
+            Pay securely via bank transfer or PayPal. Once payment is confirmed,
+            your kit is packed and shipped from the UK, with tracking where
+            available.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section">
+      <div class="section-header">
+        <h2 class="section-title">Contact & orders</h2>
+        <p class="section-subtitle">
+          Replace the email, phone, and socials below with your real details.
+        </p>
+      </div>
+
+      <div class="contact-card">
+        <div>
+          <p>
+            <strong>Ready to order?</strong> Send a quick message with the kit
+            name/ID, your size, and your delivery address. I’ll reply with
+            availability and total price.
+          </p>
+          <div class="contact-pill-row">
+            <div class="contact-pill">Example email: youremail@example.com</div>
+            <div class="contact-pill">Example WhatsApp: +44 7xxx xxx xxx</div>
+            <div class="contact-pill">Instagram: @footballkitbargains</div>
+          </div>
+        </div>
+        <div class="contact-actions">
+          <button class="btn-primary" onclick="openModal('General order enquiry')">
+            Send a quick enquiry
+          </button>
+          <a href="mailto:youremail@example.com" class="btn-outline">
+            Or email directly
+          </a>
+          <small>
+            Tip: connect this button to your real WhatsApp, Instagram, or
+            preferred platform once you’re live.
+          </small>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div>© <span id="year"></span> Football Kit Bargains. All rights reserved.</div>
+    <div>
+      Built with love for the game. | Placeholder site content – customise before going live.
+    </div>
+  </footer>
+
+  <!-- Modal -->
+  <div class="modal-backdrop" id="modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Quick enquiry</h3>
+        <button class="modal-close" onclick="closeModal()">×</button>
+      </div>
+      <p id="modal-kit" style="font-size:0.8rem;color:#b3b3b3;margin-bottom:0.4rem;"></p>
+      <form onsubmit="handleSubmit(event)">
+        <div>
+          <label for="name">Your name</label>
+          <input id="name" name="name" required />
+        </div>
+        <div>
+          <label for="email">Email or WhatsApp</label>
+          <input id="email" name="email" required />
+        </div>
+        <div>
+          <label for="message">Message (kit, size, questions)</label>
+          <textarea id="message" name="message" rows="3" required></textarea>
+        </div>
+        <small>
+          This form doesn’t send anywhere yet. Connect it to your email service
+          or WhatsApp link when you’re ready.
+        </small>
+        <button type="submit" class="btn-primary">Copy enquiry text</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Year in footer
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    function openModal(kitName) {
+      const modal = document.getElementById("modal");
+      const kitText = document.getElementById("modal-kit");
+      kitText.textContent = kitName
+        ? "Enquiry about: " + kitName
+        : "General enquiry";
+      modal.style.display = "flex";
+    }
+
+    function closeModal() {
+      const modal = document.getElementById("modal");
+      modal.style.display = "none";
+    }
+
+    function handleSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById("name").value;
+      const contact = document.getElementById("email").value;
+      const message = document.getElementById("message").value;
+      const kit = document.getElementById("modal-kit").textContent;
+
+      const text =
+        "New enquiry from Football Kit Bargains website:\n\n" +
+        kit +
+        "\nName: " +
+        name +
+        "\nContact: " +
+        contact +
+        "\nMessage: " +
+        message;
+
+      navigator.clipboard
+        .writeText(text)
+        .then(() => {
+          alert(
+            "Your enquiry text has been copied.\nPaste it into WhatsApp, Instagram, or email to send."
+          );
+          closeModal();
+        })
+        .catch(() => {
+          alert(
+            "Could not copy automatically. You can copy it manually from the form."
+          );
+        });
+    }
+
+    // Close modal on backdrop click
+    document.getElementById("modal").addEventListener("click", function (e) {
+      if (e.target === this) closeModal();
+    });
+  </script>
+</body>
+</html>
